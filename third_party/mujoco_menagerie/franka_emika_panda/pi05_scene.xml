@@ -1,0 +1,48 @@
+<mujoco model="franka_panda_pi05_scene">
+  <include file="panda.xml"/>
+
+  <statistic center="0.32 0 0.45" extent="1.15"/>
+
+  <visual>
+    <global offwidth="1280" offheight="900" azimuth="132" elevation="-22"/>
+    <headlight diffuse="0.55 0.55 0.55" ambient="0.24 0.24 0.24" specular="0.15 0.15 0.15"/>
+    <rgba haze="0.15 0.19 0.22 1"/>
+    <quality shadowsize="2048"/>
+  </visual>
+
+  <asset>
+    <texture name="pi05_sky" type="skybox" builtin="gradient" rgb1="0.28 0.36 0.44" rgb2="0.03 0.04 0.05"
+      width="512" height="3072"/>
+    <texture name="pi05_floor_grid" type="2d" builtin="checker" rgb1="0.18 0.20 0.21" rgb2="0.25 0.27 0.28"
+      width="512" height="512"/>
+    <material name="pi05_floor" texture="pi05_floor_grid" texrepeat="5 5" reflectance="0.12"/>
+    <material name="pi05_table" rgba="0.40 0.42 0.39 1" specular="0.25" shininess="0.18"/>
+    <material name="pi05_block" rgba="0.08 0.55 0.34 1" specular="0.25" shininess="0.2"/>
+    <material name="pi05_target" rgba="0.95 0.18 0.10 0.70"/>
+  </asset>
+
+  <worldbody>
+    <light name="pi05_key_light" pos="1.4 -1.6 2.4" dir="-0.45 0.50 -1" directional="true"
+      diffuse="0.80 0.80 0.76"/>
+    <light name="pi05_fill_light" pos="-1.2 1.2 1.6" dir="0.45 -0.35 -1" directional="true"
+      diffuse="0.28 0.32 0.36"/>
+    <geom name="pi05_floor" type="plane" size="3 3 0.05" material="pi05_floor"/>
+
+    <body name="pi05_table" pos="0.55 0 0.02">
+      <geom name="pi05_table_top" type="box" size="0.42 0.34 0.025" pos="0 0 0.025" material="pi05_table"/>
+    </body>
+
+    <body name="pi05_green_block" pos="0.60 -0.11 0.11">
+      <freejoint name="pi05_green_block_freejoint"/>
+      <geom name="pi05_green_block_geom" type="box" size="0.035 0.035 0.035" material="pi05_block"
+        mass="0.05" friction="1.2 0.01 0.001"/>
+    </body>
+
+    <body name="pi05_target_marker" mocap="true" pos="0.50 -0.11 0.22">
+      <site name="pi05_target_site" type="sphere" size="0.025" material="pi05_target"/>
+    </body>
+
+    <camera name="overview" pos="1.25 -1.45 0.95" xyaxes="0.756 0.655 0 -0.330 0.381 0.864"/>
+    <camera name="policy_base" pos="0.95 -0.95 0.78" xyaxes="0.707 0.707 0 -0.408 0.408 0.816"/>
+  </worldbody>
+</mujoco>

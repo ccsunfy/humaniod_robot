@@ -1,0 +1,265 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="agibot_genie_g2_collision">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4" />
+  <visual>
+    <global offwidth="1280" offheight="900" />
+    <headlight diffuse="0.55 0.55 0.55" ambient="0.25 0.25 0.25" specular="0.2 0.2 0.2" />
+    <quality shadowsize="2048" />
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.17 0.18 0.19" rgb2="0.24 0.25 0.26" width="512" height="512" />
+    <material name="floor" texture="grid" texrepeat="6 6" reflectance="0.15" />
+    <material name="body" rgba="0.78 0.81 0.84 1" specular="0.35" shininess="0.25" />
+    <material name="joint" rgba="0.12 0.30 0.52 1" specular="0.45" shininess="0.35" />
+    <material name="wheel" rgba="0.05 0.055 0.06 1" specular="0.2" shininess="0.15" />
+    <material name="arm" rgba="0.72 0.74 0.76 1" specular="0.35" shininess="0.25" />
+  </asset>
+  <default>
+    <joint damping="1.0" armature="0.02" limited="true" />
+    <geom density="450" friction="0.8 0.005 0.0001" condim="3" />
+  </default>
+  <worldbody>
+    <light name="key_light" pos="1.6 -1.8 3.0" dir="-0.4 0.45 -1" directional="true" />
+    <geom name="floor" type="plane" size="4 4 0.05" material="floor" />
+    <camera name="overview" pos="2.7 -3.1 1.8" xyaxes="0.754 0.657 0 -0.304 0.349 0.887" />
+    <body name="base_link" pos="0 0 0">
+      <inertial pos="-0.0034754 0.0061443 0.096655" euler="0 0 0" mass="80" diaginertia="0.7115 0.82339 1.3573" />
+      <geom name="base_link_box_0" type="box" size="0.31336581 0.087045415 0.1629129" pos="0.011247277 -0.23094544 0.16291195" euler="0 -0 0" material="body" />
+      <geom name="base_link_box_1" type="box" size="0.31333697 0.093574195 0.1629129" pos="0.011277318 0.23441666 0.16291195" euler="0 -0 0" material="body" />
+      <geom name="base_link_box_2" type="box" size="0.31230115 0.11935079 0.034839135" pos="0.01230073 -0.01307106 0.11483914" euler="0 -0 0" material="body" />
+      <geom name="base_link_proxy_0" type="capsule" fromto="0 0 0 0.102 0 0.144" size="0.012" material="body" contype="0" conaffinity="0" />
+      <body name="body_link1" pos="0.102 0 0.144" euler="0 0 0">
+        <joint name="idx01_body_joint1" type="hinge" axis="0 1 0" damping="1.0" range="-1.06 0" />
+        <inertial pos="-0.0048940064 0.0001931067 0.17556167" euler="0 0 0" mass="20.787354" diaginertia="0.26103276 0.26063047 0.05957748" />
+        <geom name="body_link1_cylinder_0" type="cylinder" size="0.089146 0.0766955" pos="0 0 0" euler="1.570796 -0 0" material="body" />
+        <geom name="body_link1_cylinder_1" type="cylinder" size="0.089146 0.0766955" pos="0 0 0.36" euler="1.570796 -0 0" material="body" />
+        <geom name="body_link1_box_2" type="box" size="0.042797 0.088309 0.175644" pos="-0.024457 0 0.18" euler="0 0 0" material="body" />
+        <geom name="body_link1_box_3" type="box" size="0.0562935 0.013531 0.120414" pos="-0.009824 0.075429 0.180136" euler="0 0 0" material="body" />
+        <geom name="body_link1_box_4" type="box" size="0.0562935 0.013531 0.120414" pos="-0.009824 -0.075429 0.180136" euler="0 0 0" material="body" />
+        <geom name="body_link1_proxy_0" type="capsule" fromto="0 0 0 0 0 0.36" size="0.0162" material="body" contype="0" conaffinity="0" />
+        <body name="body_link2" pos="0 0 0.36" euler="0 0 0">
+          <joint name="idx02_body_joint2" type="hinge" axis="0 1 0" damping="1.0" range="0 2.65" />
+          <inertial pos="0.0025403436 -0.043701954 0.18540848" euler="0 0 0" mass="12.409753" diaginertia="0.19521432 0.20836458 0.022145625" />
+          <site name="body_link2_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          <geom name="body_link2_proxy_0" type="capsule" fromto="0 0 0 0 0 0.38" size="0.0171" material="body" contype="0" conaffinity="0" />
+          <body name="body_link3" pos="0 0 0.38" euler="0 0 0">
+            <joint name="idx03_body_joint3" type="hinge" axis="0 1 0" damping="1.0" range="-1.91 1.57" />
+            <inertial pos="-0.000429684 -0.0064162369 4.1923376e-05" euler="0 0 0" mass="7.3476573" diaginertia="0.02536826 0.024546591 0.023623311" />
+            <site name="body_link3_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+            <body name="body_link4" pos="0 0 0" euler="0 0 0">
+              <joint name="idx04_body_joint4" type="hinge" axis="1 0 0" damping="1.0" range="-0.43 0.43" />
+              <inertial pos="-0.071449773 -6.5461543e-05 0.030040543" euler="0 0 0" mass="6.2306098" diaginertia="0.024858832 0.031539676 0.027867128" />
+              <site name="body_link4_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+              <geom name="body_link4_proxy_0" type="capsule" fromto="0 0 0 0 0 0.149" size="0.012" material="body" contype="0" conaffinity="0" />
+              <body name="body_link5" pos="0 0 0.149" euler="0 0 0">
+                <joint name="idx05_body_joint5" type="hinge" axis="0 0 1" damping="1.0" range="-3.05 3.05" />
+                <inertial pos="-0.024442352 0.00020265536 0.13694509" euler="0 0 0" mass="7.9008845" diaginertia="0.07750832 0.055569404 0.042693323" />
+                <site name="body_link5_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                <geom name="body_link5_proxy_0" type="capsule" fromto="0 0 0 0 0 0.3085" size="0.0138825" material="body" contype="0" conaffinity="0" />
+                <geom name="body_link5_proxy_1" type="capsule" fromto="0 0 0 -0.013 0 0.496" size="0.022327665" material="body" contype="0" conaffinity="0" />
+                <geom name="body_link5_proxy_2" type="capsule" fromto="0 0 0 -0.013 0 0.496" size="0.022327665" material="body" contype="0" conaffinity="0" />
+                <body name="arm_base_link" pos="0 0 0.3085" euler="-1.5707963 0 0">
+                  <inertial pos="0 0 0" mass="0.05" diaginertia="0.0005 0.0005 0.0005" />
+                  <site name="arm_base_link_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                  <geom name="arm_base_link_proxy_0" type="capsule" fromto="0 0 0 0 0 0.069" size="0.012" material="arm" contype="0" conaffinity="0" />
+                  <geom name="arm_base_link_proxy_1" type="capsule" fromto="0 0 0 0 0 -0.069" size="0.012" material="arm" contype="0" conaffinity="0" />
+                  <body name="arm_l_link1" pos="0 0 0.069" euler="0 0 0">
+                    <joint name="idx21_arm_l_joint1" type="hinge" axis="0 0 1" damping="1.0" range="-3.1067 3.1067" />
+                    <inertial pos="1.875e-05 0.006003 0.1438" euler="0 0 0" mass="2.0926" diaginertia="0.00515643 0.0055553 0.00198037" />
+                    <site name="arm_l_link1_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                    <geom name="arm_l_link1_proxy_0" type="capsule" fromto="0 0 0 0 0 0.1745" size="0.012" material="arm" contype="0" conaffinity="0" />
+                    <body name="arm_l_link2" pos="0 0 0.1745" euler="1.5708 0 0">
+                      <joint name="idx22_arm_l_joint2" type="hinge" axis="0 0 1" damping="1.0" range="-2.0944 2.0944" />
+                      <inertial pos="-7.03e-06 0.05542 0.010995" euler="0 0 0" mass="1.9432" diaginertia="0.0103546 0.00316139 0.0095353" />
+                      <site name="arm_l_link2_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                      <body name="arm_l_link3" pos="0 0 0" euler="-1.5708 0 0">
+                        <joint name="idx23_arm_l_joint3" type="hinge" axis="0 0 1" damping="1.0" range="-3.1067 3.1067" />
+                        <inertial pos="0.0087411 0.0019043 0.23487" euler="0 0 0" mass="1.6913" diaginertia="0.00650115 0.00689453 0.00164437" />
+                        <site name="arm_l_link3_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                        <geom name="arm_l_link3_proxy_0" type="capsule" fromto="0 0 0 0.018 0 0.287" size="0.012940376" material="arm" contype="0" conaffinity="0" />
+                        <body name="arm_l_link4" pos="0.018 0 0.287" euler="1.5708 0 0">
+                          <joint name="idx24_arm_l_joint4" type="hinge" axis="0 0 1" damping="1.0" range="-2.5307 1.0472" />
+                          <inertial pos="-0.0086935 0.045984 0.011135" euler="0 0 0" mass="1.5332" diaginertia="0.00527549 0.00208586 0.00489695" />
+                          <site name="arm_l_link4_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                          <body name="arm_l_link5" pos="-0.018 0 0" euler="-1.5708 0 0">
+                            <joint name="idx25_arm_l_joint5" type="hinge" axis="0 0 1" damping="1.0" range="-3.1067 3.1067" />
+                            <inertial pos="-0.00036467 0.0001479 0.19902" euler="0 0 0" mass="2.0095" diaginertia="0.00569595 0.00527845 0.00211298" />
+                            <site name="arm_l_link5_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                            <geom name="arm_l_link5_proxy_0" type="capsule" fromto="0 0 0 0 0 0.314" size="0.01413" material="arm" contype="0" conaffinity="0" />
+                            <body name="arm_l_link6" pos="0 0 0.314" euler="1.5708 0 0">
+                              <joint name="idx26_arm_l_joint6" type="hinge" axis="0 0 1" damping="1.0" range="-1.0472 1.0472" />
+                              <inertial pos="-0.004911 0.00027206 -8.14e-05" euler="0 0 0" mass="0.67002" diaginertia="0.00048932 0.00040004 0.00036921" />
+                              <site name="arm_l_link6_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                              <body name="arm_l_link7" pos="0 0 0" euler="1.5708 0 1.5708">
+                                <joint name="idx27_arm_l_joint7" type="hinge" axis="0 0 1" damping="1.0" range="-1.5708 1.5708" />
+                                <inertial pos="0.0451337 4.672e-05 0.00607482" euler="0 0 0" mass="0.31657" diaginertia="0.00037121 0.00067341 0.00053248" />
+                                <site name="arm_l_link7_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                                <geom name="arm_l_link7_proxy_0" type="capsule" fromto="0 0 0 0.095 0 0" size="0.012" material="arm" contype="0" conaffinity="0" />
+                                <body name="arm_l_end_link" pos="0.095 0 0" euler="3.1416 -1.5708 0">
+                                  <inertial pos="0 0 0" mass="0.05" diaginertia="0.0005 0.0005 0.0005" />
+                                  <site name="arm_l_end_link_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="arm_r_link1" pos="0 0 -0.069" euler="3.1415927 0 0">
+                    <joint name="idx61_arm_r_joint1" type="hinge" axis="0 0 1" damping="1.0" range="-3.1067 3.1067" />
+                    <inertial pos="1.875e-05 0.006003 0.1438" euler="0 0 0" mass="2.0926" diaginertia="0.00515643 0.0055553 0.00198037" />
+                    <site name="arm_r_link1_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                    <geom name="arm_r_link1_proxy_0" type="capsule" fromto="0 0 0 0 0 0.1745" size="0.012" material="arm" contype="0" conaffinity="0" />
+                    <body name="arm_r_link2" pos="0 0 0.1745" euler="1.5707963 0 0">
+                      <joint name="idx62_arm_r_joint2" type="hinge" axis="0 0 1" damping="1.0" range="-2.0944 2.0944" />
+                      <inertial pos="-7.03e-06 0.05542 0.010995" euler="0 0 0" mass="1.9432" diaginertia="0.0103546 0.00316139 0.0095353" />
+                      <site name="arm_r_link2_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                      <body name="arm_r_link3" pos="0 0 0" euler="-1.5707963 0 0">
+                        <joint name="idx63_arm_r_joint3" type="hinge" axis="0 0 1" damping="1.0" range="-3.1067 3.1067" />
+                        <inertial pos="0.0087411 0.0019043 0.23487" euler="0 0 0" mass="1.6913" diaginertia="0.00650115 0.00689453 0.00164437" />
+                        <site name="arm_r_link3_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                        <geom name="arm_r_link3_proxy_0" type="capsule" fromto="0 0 0 0.018 0 0.287" size="0.012940376" material="arm" contype="0" conaffinity="0" />
+                        <body name="arm_r_link4" pos="0.018 0 0.287" euler="1.5707963 0 0">
+                          <joint name="idx64_arm_r_joint4" type="hinge" axis="0 0 1" damping="1.0" range="-2.5307 1.0472" />
+                          <inertial pos="-0.0086935 0.045984 0.011135" euler="0 0 0" mass="1.5332" diaginertia="0.00527549 0.00208586 0.00489695" />
+                          <site name="arm_r_link4_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                          <body name="arm_r_link5" pos="-0.018 0 0" euler="-1.5707963 0 0">
+                            <joint name="idx65_arm_r_joint5" type="hinge" axis="0 0 1" damping="1.0" range="-3.1067 3.1067" />
+                            <inertial pos="0.00036663 -0.00041429 0.1988913" euler="0 0 0" mass="1.9854" diaginertia="0.00567529 0.00526345 0.00209504" />
+                            <site name="arm_r_link5_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                            <geom name="arm_r_link5_proxy_0" type="capsule" fromto="0 0 0 0 0 0.314" size="0.01413" material="arm" contype="0" conaffinity="0" />
+                            <body name="arm_r_link6" pos="0 0 0.314" euler="1.5707963 0 0">
+                              <joint name="idx66_arm_r_joint6" type="hinge" axis="0 0 1" damping="1.0" range="-1.0472 1.0472" />
+                              <inertial pos="-0.00458177 -0.00027029 9.098e-05" euler="0 0 0" mass="0.64594816" diaginertia="0.00047709 0.0003919 0.00036115" />
+                              <site name="arm_r_link6_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                              <body name="arm_r_link7" pos="0 0 0" euler="1.5707963 0 1.5707963">
+                                <joint name="idx67_arm_r_joint7" type="hinge" axis="0 0 1" damping="1.0" range="-1.5708 1.5708" />
+                                <inertial pos="0.0451337 4.672e-05 0.00607482" euler="0 0 0" mass="0.31658" diaginertia="0.00037121 0.00067341 0.00053248" />
+                                <site name="arm_r_link7_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                                <geom name="arm_r_link7_proxy_0" type="capsule" fromto="0 0 0 0.095 0 0" size="0.012" material="arm" contype="0" conaffinity="0" />
+                                <body name="arm_r_end_link" pos="0.095 0 0" euler="3.1415927 -1.5707963 0">
+                                  <inertial pos="0 0 0" mass="0.05" diaginertia="0.0005 0.0005 0.0005" />
+                                  <site name="arm_r_end_link_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+                <body name="head_base_link" pos="-0.013 0 0.496" euler="0 0 0">
+                  <inertial pos="0 0 0" mass="0.05" diaginertia="0.0005 0.0005 0.0005" />
+                  <site name="head_base_link_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                </body>
+                <body name="head_link1" pos="-0.013 0 0.496" euler="0 0 0">
+                  <joint name="idx11_head_joint1" type="hinge" axis="0 0 1" damping="1.0" range="-1.57 1.57" />
+                  <inertial pos="0.004246008 -1.3643208e-07 -0.028885503" euler="0 0 0" mass="0.24563847" diaginertia="0.00029547485 0.00030699219 8.9609005e-05" />
+                  <site name="head_link1_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                  <geom name="head_link1_proxy_0" type="capsule" fromto="0 0 0 0.03335 0 0.07" size="0.012" material="joint" contype="0" conaffinity="0" />
+                  <body name="head_link2" pos="0.03335 0 0.07" euler="0 0 0">
+                    <joint name="idx12_head_joint2" type="hinge" axis="1 0 0" damping="1.0" range="-0.349 0.349" />
+                    <inertial pos="-0.036359081 -0.00033363111 -0.0024631809" euler="0 0 0" mass="0.094498694" diaginertia="5.654423e-05 3.8043712e-05 5.0298285e-05" />
+                    <site name="head_link2_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                    <body name="head_link3" pos="-0.03035 0 0" euler="0 0 0">
+                      <joint name="idx13_head_joint3" type="hinge" axis="0 1 0" damping="1.0" range="-0.523 0.523" />
+                      <inertial pos="-0.0032729272 2.1473407e-05 0.016361825" euler="0 0 0" mass="17.819703" diaginertia="0.045616198 0.055809658 0.071260209" />
+                      <site name="head_link3_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="chassis_link" pos="0 0 0" euler="0 0 0">
+        <inertial pos="0 0 0" mass="0.05" diaginertia="0.0005 0.0005 0.0005" />
+        <site name="chassis_link_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+        <geom name="chassis_link_proxy_0" type="capsule" fromto="0 0 0 0.23 0.218 0.16675" size="0.01611412" material="body" contype="0" conaffinity="0" />
+        <geom name="chassis_link_proxy_1" type="capsule" fromto="0 0 0 0.23 -0.218 0.16675" size="0.01611412" material="body" contype="0" conaffinity="0" />
+        <geom name="chassis_link_proxy_2" type="capsule" fromto="0 0 0 -0.23 -0.218 0.16675" size="0.01611412" material="body" contype="0" conaffinity="0" />
+        <geom name="chassis_link_proxy_3" type="capsule" fromto="0 0 0 -0.23 0.218 0.16675" size="0.01611412" material="body" contype="0" conaffinity="0" />
+        <body name="chassis_lwheel_front_link1" pos="0.23 0.218 0.16675" euler="0 0 0">
+          <joint name="idx111_chassis_lwheel_front_joint1" type="hinge" axis="0 0 1" damping="1.0" range="-2.97 2.97" />
+          <inertial pos="4.8347e-05 -0.021386 -0.055149" euler="0 0 0" mass="0.59301" diaginertia="0.001129 0.00087934 0.00056331" />
+          <site name="chassis_lwheel_front_link1_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          <geom name="chassis_lwheel_front_link1_proxy_0" type="capsule" fromto="0 0 0 0 -5e-05 -0.13675" size="0.012" material="wheel" contype="0" conaffinity="0" />
+          <body name="chassis_lwheel_front_link2" pos="0 -5e-05 -0.13675" euler="0 0 0">
+            <joint name="idx112_chassis_lwheel_front_joint2" type="hinge" axis="0 1 0" damping="1.0" range="-3.14159265 3.14159265" />
+            <inertial pos="-2.3442e-06 -0.0013086 1.0892e-05" euler="0 0 0" mass="3.6283" diaginertia="0.0058835 0.010779 0.0058842" />
+            <site name="chassis_lwheel_front_link2_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          </body>
+        </body>
+        <body name="chassis_rwheel_front_link1" pos="0.23 -0.218 0.16675" euler="0 0 0">
+          <joint name="idx131_chassis_rwheel_front_joint1" type="hinge" axis="0 0 1" damping="1.0" range="-2.97 2.97" />
+          <inertial pos="-4.8347e-05 0.021386 -0.055149" euler="0 0 0" mass="0.59301" diaginertia="0.001129 0.00087934 0.00056331" />
+          <site name="chassis_rwheel_front_link1_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          <geom name="chassis_rwheel_front_link1_proxy_0" type="capsule" fromto="0 0 0 0 5e-05 -0.13675" size="0.012" material="wheel" contype="0" conaffinity="0" />
+          <body name="chassis_rwheel_front_link2" pos="0 5e-05 -0.13675" euler="0 0 0">
+            <joint name="idx132_chassis_rwheel_front_joint2" type="hinge" axis="0 1 0" damping="1.0" range="-3.14159265 3.14159265" />
+            <inertial pos="2.3442e-06 0.0013086 1.0892e-05" euler="0 0 0" mass="3.6283" diaginertia="0.0058835 0.010779 0.0058842" />
+            <site name="chassis_rwheel_front_link2_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          </body>
+        </body>
+        <body name="chassis_rwheel_rear_link1" pos="-0.23 -0.218 0.16675" euler="0 0 0">
+          <joint name="idx141_chassis_rwheel_rear_joint1" type="hinge" axis="0 0 1" damping="1.0" range="-2.97 2.97" />
+          <inertial pos="-4.8347e-05 0.021386 -0.055149" euler="0 0 0" mass="0.59301" diaginertia="0.001129 0.00087934 0.00056331" />
+          <site name="chassis_rwheel_rear_link1_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          <geom name="chassis_rwheel_rear_link1_proxy_0" type="capsule" fromto="0 0 0 0 5e-05 -0.13675" size="0.012" material="wheel" contype="0" conaffinity="0" />
+          <body name="chassis_rwheel_rear_link2" pos="0 5e-05 -0.13675" euler="0 0 0">
+            <joint name="idx142_chassis_rwheel_rear_joint2" type="hinge" axis="0 1 0" damping="1.0" range="-3.14159265 3.14159265" />
+            <inertial pos="2.3442e-06 0.0013086 1.0892e-05" euler="0 0 0" mass="3.6283" diaginertia="0.0058835 0.010779 0.0058842" />
+            <site name="chassis_rwheel_rear_link2_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          </body>
+        </body>
+        <body name="chassis_lwheel_rear_link1" pos="-0.23 0.218 0.16675" euler="0 0 0">
+          <joint name="idx121_chassis_lwheel_rear_joint1" type="hinge" axis="0 0 1" damping="1.0" range="-2.97 2.97" />
+          <inertial pos="4.8347e-05 -0.021386 -0.055149" euler="0 0 0" mass="0.59301" diaginertia="0.001129 0.00087934 0.00056331" />
+          <site name="chassis_lwheel_rear_link1_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          <geom name="chassis_lwheel_rear_link1_proxy_0" type="capsule" fromto="0 0 0 0 -5e-05 -0.13675" size="0.012" material="wheel" contype="0" conaffinity="0" />
+          <body name="chassis_lwheel_rear_link2" pos="0 -5e-05 -0.13675" euler="0 0 0">
+            <joint name="idx122_chassis_lwheel_rear_joint2" type="hinge" axis="0 1 0" damping="1.0" range="-3.14159265 3.14159265" />
+            <inertial pos="-2.3442e-06 -0.0013086 1.0892e-05" euler="0 0 0" mass="3.6283" diaginertia="0.0058835 0.010779 0.0058842" />
+            <site name="chassis_lwheel_rear_link2_frame" type="sphere" size="0.015" rgba="0.95 0.12 0.10 1" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="idx01_body_joint1_ctrl" joint="idx01_body_joint1" kp="45" ctrlrange="-1.06 0" />
+    <position name="idx02_body_joint2_ctrl" joint="idx02_body_joint2" kp="45" ctrlrange="0 2.65" />
+    <position name="idx03_body_joint3_ctrl" joint="idx03_body_joint3" kp="45" ctrlrange="-1.91 1.57" />
+    <position name="idx04_body_joint4_ctrl" joint="idx04_body_joint4" kp="45" ctrlrange="-0.43 0.43" />
+    <position name="idx05_body_joint5_ctrl" joint="idx05_body_joint5" kp="45" ctrlrange="-3.05 3.05" />
+    <position name="idx111_chassis_lwheel_front_joint1_ctrl" joint="idx111_chassis_lwheel_front_joint1" kp="45" ctrlrange="-2.97 2.97" />
+    <position name="idx112_chassis_lwheel_front_joint2_ctrl" joint="idx112_chassis_lwheel_front_joint2" kp="45" ctrlrange="0 0" />
+    <position name="idx131_chassis_rwheel_front_joint1_ctrl" joint="idx131_chassis_rwheel_front_joint1" kp="45" ctrlrange="-2.97 2.97" />
+    <position name="idx132_chassis_rwheel_front_joint2_ctrl" joint="idx132_chassis_rwheel_front_joint2" kp="45" ctrlrange="0 0" />
+    <position name="idx141_chassis_rwheel_rear_joint1_ctrl" joint="idx141_chassis_rwheel_rear_joint1" kp="45" ctrlrange="-2.97 2.97" />
+    <position name="idx142_chassis_rwheel_rear_joint2_ctrl" joint="idx142_chassis_rwheel_rear_joint2" kp="45" ctrlrange="0 0" />
+    <position name="idx121_chassis_lwheel_rear_joint1_ctrl" joint="idx121_chassis_lwheel_rear_joint1" kp="45" ctrlrange="-2.97 2.97" />
+    <position name="idx122_chassis_lwheel_rear_joint2_ctrl" joint="idx122_chassis_lwheel_rear_joint2" kp="45" ctrlrange="0 0" />
+    <position name="idx11_head_joint1_ctrl" joint="idx11_head_joint1" kp="45" ctrlrange="-1.57 1.57" />
+    <position name="idx12_head_joint2_ctrl" joint="idx12_head_joint2" kp="45" ctrlrange="-0.349 0.349" />
+    <position name="idx13_head_joint3_ctrl" joint="idx13_head_joint3" kp="45" ctrlrange="-0.523 0.523" />
+    <position name="idx21_arm_l_joint1_ctrl" joint="idx21_arm_l_joint1" kp="45" ctrlrange="-3.1067 3.1067" />
+    <position name="idx22_arm_l_joint2_ctrl" joint="idx22_arm_l_joint2" kp="45" ctrlrange="-2.0944 2.0944" />
+    <position name="idx23_arm_l_joint3_ctrl" joint="idx23_arm_l_joint3" kp="45" ctrlrange="-3.1067 3.1067" />
+    <position name="idx24_arm_l_joint4_ctrl" joint="idx24_arm_l_joint4" kp="45" ctrlrange="-2.5307 1.0472" />
+    <position name="idx25_arm_l_joint5_ctrl" joint="idx25_arm_l_joint5" kp="45" ctrlrange="-3.1067 3.1067" />
+    <position name="idx26_arm_l_joint6_ctrl" joint="idx26_arm_l_joint6" kp="45" ctrlrange="-1.0472 1.0472" />
+    <position name="idx27_arm_l_joint7_ctrl" joint="idx27_arm_l_joint7" kp="45" ctrlrange="-1.5708 1.5708" />
+    <position name="idx61_arm_r_joint1_ctrl" joint="idx61_arm_r_joint1" kp="45" ctrlrange="-3.1067 3.1067" />
+    <position name="idx62_arm_r_joint2_ctrl" joint="idx62_arm_r_joint2" kp="45" ctrlrange="-2.0944 2.0944" />
+    <position name="idx63_arm_r_joint3_ctrl" joint="idx63_arm_r_joint3" kp="45" ctrlrange="-3.1067 3.1067" />
+    <position name="idx64_arm_r_joint4_ctrl" joint="idx64_arm_r_joint4" kp="45" ctrlrange="-2.5307 1.0472" />
+    <position name="idx65_arm_r_joint5_ctrl" joint="idx65_arm_r_joint5" kp="45" ctrlrange="-3.1067 3.1067" />
+    <position name="idx66_arm_r_joint6_ctrl" joint="idx66_arm_r_joint6" kp="45" ctrlrange="-1.0472 1.0472" />
+    <position name="idx67_arm_r_joint7_ctrl" joint="idx67_arm_r_joint7" kp="45" ctrlrange="-1.5708 1.5708" />
+  </actuator>
+</mujoco>
